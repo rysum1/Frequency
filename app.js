@@ -1,6 +1,5 @@
 const MODE_CONFIG = {
   quiet: { label: "Quiet", target: [5, 2.8] },
-  study: { label: "Study", target: [5.5, 4], contextOnly: true },
   happy: { label: "Happy", target: [7.2, 5.8] },
   dance: { label: "Dance", target: [7.2, 8] },
   "sad-mellow": { label: "Sad / Mellow", target: [3, 3.2] },
@@ -50,11 +49,8 @@ function validTrack(track) {
     Number(track.valence) <= 9 &&
     Number(track.arousal) >= 1 &&
     Number(track.arousal) <= 9;
-  const hasStudyContext =
-    Array.isArray(track.contexts) &&
-    track.contexts.some((context) => String(context).toLowerCase() === "study");
 
-  return hasCoordinates || hasStudyContext;
+  return hasCoordinates;
 }
 
 function moodDistance(track, target) {
@@ -68,21 +64,13 @@ function candidatesForMode(mode) {
   if (!config) return [];
 
   return catalog
-    .filter((track) => {
-      if (config.contextOnly) {
-        return (
-          Array.isArray(track.contexts) &&
-          track.contexts.some((context) => String(context).toLowerCase() === "study")
-        );
-      }
-      return Number.isFinite(Number(track.valence)) && Number.isFinite(Number(track.arousal));
-    })
+    .filter((track) => Number.isFinite(Number(track.valence)) && Number.isFinite(Number(track.arousal)))
     .map((track) => ({
       track,
-      distance: config.contextOnly ? 0 : moodDistance(track, config.target),
+      distance: moodDistance(track, config.target),
       tieBreaker: Math.random() * RANK_NOISE,
     }))
-    .filter((candidate) => config.contextOnly || candidate.distance <= MAX_MOOD_DISTANCE)
+    .filter((candidate) => candidate.distance <= MAX_MOOD_DISTANCE)
     .sort((left, right) => {
       return left.distance + left.tieBreaker - (right.distance + right.tieBreaker);
     });
@@ -184,9 +172,7 @@ function renderQueue() {
 
   if (currentQueue.length === 0) {
     statusElement.textContent = matchingCount === 0
-      ? currentMode === "study"
-        ? "No tracks are marked as Study context yet. Add contexts: [\"Study\"] to suitable tracks in data/tracks.json."
-        : "No tracks are close enough to this mood yet. Add more scored tracks to data/tracks.json."
+      ? "No tracks are close enough to this mood yet. Add more scored tracks to data/tracks.json."
       : `No tracks matched ${label} this time. Try Shuffle again.`;
     shuffleButton.disabled = matchingCount === 0;
     return;
