@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071629">
+    <meta name="description" content="A spontaneous music queue shaped by the mood of the moment.">
+    <title>Frequency — music for this moment</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient-art" aria-hidden="true">
+        <div class="vinyl-disc"><span></span></div>
+        <svg class="waveform" viewBox="0 0 900 390" preserveAspectRatio="none">
+          <path d="M0 278 C115 240 132 340 251 294 S390 152 485 226 618 248 690 118 804 95 900 68" />
+          <path d="M0 292 C112 254 143 326 254 281 S393 169 486 235 619 259 695 132 810 107 900 82" />
+          <path d="M0 306 C108 269 153 312 257 269 S396 186 488 245 621 271 700 146 816 121 900 96" />
+          <path d="M0 320 C106 284 165 300 260 257 S400 204 490 255 623 283 705 160 822 135 900 110" />
+          <path d="M0 334 C104 299 177 287 263 245 S403 221 492 265 625 295 710 174 828 149 900 124" />
+          <path d="M0 348 C102 314 189 275 266 233 S407 239 494 275 627 307 715 188 834 163 900 138" />
+        </svg>
+        <div class="spectrum-bars">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Frequency home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>FREQUENCY</span>
+        </a>
+        <p class="header-note">Music that matches your moment</p>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent music, discovered by feeling</p>
+          <h1 id="page-title">Music that matches <span>your moment.</span></h1>
+          <p class="intro-copy">Choose a mood. Find an independent track you might not know yet.</p>
+        </section>
+
+        <section class="mood-section" aria-labelledby="mood-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Set your frequency</p>
+              <h2 id="mood-title">Pick a mood</h2>
+            </div>
+            <p class="section-aside">No charts. No history. Just right now.</p>
+          </div>
+          <div class="mood-grid" id="mood-picker" aria-label="Choose a mood">
+            <button class="mood-button mood-quiet" type="button" data-mode="quiet" aria-pressed="false">
+              <span class="mood-symbol" aria-hidden="true">◌</span><span>Quiet</span>
+            </button>
+            <button class="mood-button mood-study" type="button" data-mode="study" aria-pressed="false">
+              <span class="mood-symbol" aria-hidden="true">⌁</span><span>Study</span>
+            </button>
+            <button class="mood-button mood-happy" type="button" data-mode="happy" aria-pressed="false">
+              <span class="mood-symbol" aria-hidden="true">☼</span><span>Happy</span>
+            </button>
+            <button class="mood-button mood-dance" type="button" data-mode="dance" aria-pressed="false">
+              <span class="mood-symbol" aria-hidden="true">↗</span><span>Dance</span>
+            </button>
+            <button class="mood-button mood-mellow" type="button" data-mode="sad-mellow" aria-pressed="false">
+              <span class="mood-symbol" aria-hidden="true">☾</span><span>Sad / Mellow</span>
+            </button>
+            <button class="mood-button mood-energy" type="button" data-mode="energetic" aria-pressed="false">
+              <span class="mood-symbol" aria-hidden="true">ϟ</span><span>Energetic</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="listening-layout" aria-label="Your listening queue">
+          <div class="queue-panel">
+            <div class="queue-heading">
+              <div>
+                <p class="eyebrow">Made for this moment</p>
+                <h2 id="queue-title">Your queue</h2>
+              </div>
+              <button class="shuffle-button" id="shuffle-button" type="button" disabled>
+                <span aria-hidden="true">⤨</span> Shuffle
+              </button>
+            </div>
+            <p class="queue-status" id="queue-status" role="status" aria-live="polite">Loading the track catalog…</p>
+            <ol class="track-list" id="track-list"></ol>
+          </div>
+
+          <aside class="player-panel" aria-labelledby="player-title">
+            <p class="eyebrow">Now playing</p>
+            <h2 id="player-title">A moment of discovery</h2>
+            <p class="player-hint" id="player-hint">Choose a mood, then press play on a track to listen.</p>
+            <div class="player-slot" id="player-slot">
+              <div class="player-art" aria-hidden="true">
+                <span class="art-orbit orbit-one"></span>
+                <span class="art-orbit orbit-two"></span>
+                <span class="art-core">F</span>
+              </div>
+            </div>
+            <p class="player-attribution" id="player-attribution"></p>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Independent music, thoughtfully matched.</p>
+        <p>Track rights belong to their creators. See each track’s source and license.</p>
+      </footer>
+    </div>
+  </body>
+</html>
